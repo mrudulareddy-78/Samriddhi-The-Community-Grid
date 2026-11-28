@@ -1,0 +1,5 @@
+# OPTIONAL – real CLIP zero-shot image classification (CPU is fine).
+# Download size: torch ~200 MB (Windows CPU wheel) + CLIP ViT-B/32 weights ~600 MB on first use.
+-r requirements.txt
+torch>=2.1
+transformers>=4.40,<5

@@ -1,0 +1,55 @@
+Samriddhi automated test results
+Recorded: 2026-11-28 06:52 UTC on Linux (Python 3.13.18, Flask 3.1.3, Pillow 12.3.0, web3 8.0.0 + eth-tester 0.14.0b1)
+
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/samriddhi
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 35 items
+
+tests/test_auth_rbac.py::test_all_demo_accounts_login PASSED             [  2%]
+tests/test_auth_rbac.py::test_wrong_password_rejected PASSED             [  5%]
+tests/test_auth_rbac.py::test_protected_routes_need_token PASSED         [  8%]
+tests/test_auth_rbac.py::test_passwords_are_hashed PASSED                [ 11%]
+tests/test_auth_rbac.py::test_register_validation_and_success PASSED     [ 14%]
+tests/test_auth_rbac.py::test_resident_sees_only_own PASSED              [ 17%]
+tests/test_auth_rbac.py::test_admin_scoped_to_own_community PASSED       [ 20%]
+tests/test_auth_rbac.py::test_pmc_federation_scope PASSED                [ 22%]
+tests/test_auth_rbac.py::test_vendor_sees_only_assigned PASSED           [ 25%]
+tests/test_auth_rbac.py::test_insurer_sees_only_eligible PASSED          [ 28%]
+tests/test_auth_rbac.py::test_auditor_read_only PASSED                   [ 31%]
+tests/test_auth_rbac.py::test_role_restricted_endpoints PASSED           [ 34%]
+tests/test_blockchain_evm.py::test_contracts_deploy_and_governed_access PASSED [ 37%]
+tests/test_blockchain_evm.py::test_workflow_events_are_mined PASSED      [ 40%]
+tests/test_blockchain_evm.py::test_double_stamp_reverts_and_is_marked_failed PASSED [ 42%]
+tests/test_blockchain_evm.py::test_audit_checkpoint_anchored_and_verified PASSED [ 45%]
+tests/test_clip_logic.py::test_clip_path_agrees_with_selection PASSED    [ 48%]
+tests/test_clip_logic.py::test_clip_path_flags_mismatch PASSED           [ 51%]
+tests/test_clip_logic.py::test_clip_path_flags_irrelevant_image PASSED   [ 54%]
+tests/test_sla_audit_ai.py::test_sla_breach_and_escalation_levels PASSED [ 57%]
+tests/test_sla_audit_ai.py::test_sla_policy_update_and_permissions PASSED [ 60%]
+tests/test_sla_audit_ai.py::test_audit_chain_detects_tampering PASSED    [ 62%]
+tests/test_sla_audit_ai.py::test_audit_chain_detects_deletion PASSED     [ 65%]
+tests/test_sla_audit_ai.py::test_cid_matches_known_ipfs_vector PASSED    [ 68%]
+tests/test_sla_audit_ai.py::test_ai_fallback_text_classification_and_flags PASSED [ 71%]
+tests/test_sla_audit_ai.py::test_ai_preview_endpoint_and_duplicate_detection PASSED [ 74%]
+tests/test_sla_audit_ai.py::test_dashboard_numbers_are_computed PASSED   [ 77%]
+tests/test_sla_audit_ai.py::test_vendor_stats_match_assignments PASSED   [ 80%]
+tests/test_sla_audit_ai.py::test_csv_exports PASSED                      [ 82%]
+tests/test_sla_audit_ai.py::test_compliance_and_claims PASSED            [ 85%]
+tests/test_workflow.py::test_full_lifecycle PASSED                       [ 88%]
+tests/test_workflow.py::test_reject_and_more_info PASSED                 [ 91%]
+tests/test_workflow.py::test_vendor_decline_returns_to_verified PASSED   [ 94%]
+tests/test_workflow.py::test_upload_validation PASSED                    [ 97%]
+tests/test_workflow.py::test_evidence_access_and_integrity PASSED        [100%]
+
+============================== 35 passed in 7.14s ==============================
+
+Browser tests (Playwright 1.63, headless Chromium):
+  python tests/ui/e2e_lifecycle.py   -> E2E LIFECYCLE PASSED
+  python tests/ui/smoke_all_pages.py -> NO ERRORS (6 roles, 39 page visits + 6 incident detail pages, 0 JavaScript errors)
+
+Clean-install verification (fresh extract of the ZIP, new venv, requirements-dev.txt only):
+  pytest -q -> 31 passed, 1 skipped (EVM module skipped: web3[tester] not installed)
+  run.py -> database created + seeded; e2e_lifecycle.py PASSED; smoke_all_pages.py NO ERRORS

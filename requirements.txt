@@ -1,0 +1,3 @@
+# Core – all that is needed to run Samriddhi (local mode)
+Flask>=3.0,<4
+Pillow>=10.0

@@ -1,0 +1,3 @@
+# OPTIONAL – Polygon Amoy integration (deploy contracts + send governance transactions)
+-r requirements.txt
+web3>=6.15,<9

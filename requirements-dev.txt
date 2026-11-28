@@ -1,0 +1,7 @@
+# Testing
+-r requirements.txt
+pytest>=7
+numpy>=1.24        # used by the CLIP stand-in test
+# Optional extras used by some tests (tests skip automatically if missing):
+#   web3[tester]   -> runs the Solidity contracts on an in-memory EVM (tests/test_blockchain_evm.py)
+#   playwright     -> browser UI tests in tests/ui/ (then: python -m playwright install chromium)

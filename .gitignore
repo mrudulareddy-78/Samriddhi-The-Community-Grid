@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+.env
+blockchain/node_modules/
+.pytest_cache/
